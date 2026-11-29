@@ -3175,13 +3175,13 @@
 <div id="panel-dream" class="panel">
   <div class="info-box">
     開催に関係なく、好きな馬を集めてオリジナルレースができます。<br>
-    出走頭数は9〜18頭。年間G1から開催レースを選択（汎用楕円＋左右回り）。馬場・ペース・天候は【レース映像】と同じ操作感です。
+    出走頭数は9〜18頭。年間G1から開催レースを選択（レース映像と同じ写真コース対応／一部汎用楕円）。馬場・ペース・天候は【レース映像】と同じ操作感です。
   </div>
   <div class="card">
     <h2>レース設定</h2>
     <label class="horse-meta" style="display:block;margin-bottom:4px">開催レース（年間G1）</label>
     <select id="dreamG1Select" class="race-select"></select>
-    <p class="horse-meta" id="dreamG1Hint" style="margin:6px 0 0">G1を選ぶと競馬場・距離・左右回りが自動設定されます。秋華賞・スプリンターズSなどは写真コース、他は汎用楕円です。</p>
+    <p class="horse-meta" id="dreamG1Hint" style="margin:6px 0 0">G1を選ぶと競馬場・距離・左右回りが自動設定されます。レース映像と同じ写真コースを使用（東京・中山・京都・阪神の主要G1）。中京など未対応は汎用楕円です。</p>
     <select id="dreamDistBandSelect" class="race-select" style="display:none" aria-hidden="true">
       <option value="free" selected>自由（すべて）</option>
       <option value="short">短距離</option>
@@ -4271,17 +4271,17 @@ const SAMPLE_RACES = [
       { name: "メイショウタバル", frame: 2, number: 3, sexAge: "牡5", ranks: [1, 2, 1, 4, 3], starts: 5, classLevel: 1.88, timeIdx: 100, agariIdx: 98, distApt: 9, lastDist: 2200, restWeeks: 8, jockey: "武豊", weight: 58, trainer: "石橋守", odds: 15.0, popular: 6, going: { firm: 90, good: 87, heavy: 80 }, blood: { sire: "ゴールドシップ", dam: "—", damsire: "—" }, styles: ["nige"], style: "nige", past: { note: "宝塚記念連覇・大阪杯2着・逃げの絶対的実績", recent: [1, 2, 1, 4, 3] }, manualRank: 6, manualScore: 102, manualComment: "枠順確定" },
       { name: "クロワデュノール", frame: 2, number: 4, sexAge: "牡4", ranks: [5, 4, 1, 2, 1], starts: 5, classLevel: 1.95, timeIdx: 102, agariIdx: 100, distApt: 9, lastDist: 2000, restWeeks: 4, jockey: "C.デムーロ", weight: 58, trainer: "斉藤崇史", odds: 6.5, popular: 5, going: { firm: 94, good: 90, heavy: 84 }, blood: { sire: "キタサンブラック", dam: "—", damsire: "—" }, styles: ["senko"], style: "senko", past: { note: "ダービー馬・天皇賞秋5着・昨年JC4着", recent: [5, 4, 1, 2, 1] }, manualRank: 5, manualScore: 105, manualComment: "枠順確定" },
       { name: "シェイクユアハート", frame: 3, number: 5, sexAge: "牡6", ranks: [1, 10, 4], starts: 3, classLevel: 1.52, timeIdx: 89, agariIdx: 87, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "古川吉洋", weight: 58, trainer: "宮徹", odds: 35.0, popular: 14, going: { firm: 84, good: 81, heavy: 75 }, blood: { sire: "ドゥラメンテ", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "札幌記念1着", recent: [1, 10, 4] }, manualRank: 16, manualScore: 86, manualComment: "枠順確定" },
-      { name: "マスカレードボール", frame: 3, number: 6, sexAge: "牡4", ranks: [11, 2, 3, 1, 2], starts: 5, classLevel: 1.92, timeIdx: 101, agariIdx: 99, distApt: 10, lastDist: 2400, restWeeks: 4, jockey: "C.ルメール", weight: 58, trainer: "手塚貴久", odds: 7.5, popular: 4, going: { firm: 92, good: 88, heavy: 82 }, blood: { sire: "ドゥラメンテ", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "昨年JC2着・天皇賞秋11着も実力上位", recent: [11, 2, 3, 1, 2] }, manualRank: 4, manualScore: 104, manualComment: "枠順確定" },
+      { name: "マスカレードボール", frame: 3, number: 6, sexAge: "牡4", ranks: [4, 11, 2, 3, 1, 2], starts: 5, classLevel: 1.92, timeIdx: 101, agariIdx: 99, distApt: 10, lastDist: 2400, restWeeks: 4, jockey: "C.ルメール", weight: 58, trainer: "手塚貴久", odds: 7.5, popular: 4, going: { firm: 92, good: 88, heavy: 82 }, blood: { sire: "ドゥラメンテ", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "昨年JC2着・天皇賞秋11着も実力上位", recent: [11, 2, 3, 1, 2] }, manualRank: 4, manualScore: 104, manualComment: "枠順確定" },
       { name: "ファイアンクランツ", frame: 4, number: 7, sexAge: "牡4", ranks: [3, 5, 2], starts: 3, classLevel: 1.55, timeIdx: 90, agariIdx: 88, distApt: 8, lastDist: 2500, restWeeks: 3, jockey: "J.モレイラ", weight: 58, trainer: "堀宣行", odds: 29.9, popular: 9, going: { firm: 86, good: 83, heavy: 77 }, blood: { sire: "ドゥラメンテ", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "アルゼンチン共和国杯3着", recent: [3, 5, 2] }, manualRank: 15, manualScore: 88, manualComment: "枠順確定" },
-      { name: "オンブズマン", frame: 4, number: 8, sexAge: "牡5", ranks: [1, 1, 1, 4, 1], starts: 5, classLevel: 2.18, timeIdx: 110, agariIdx: 108, distApt: 9, lastDist: 2400, restWeeks: 8, jockey: "W.ビュイック", weight: 58, trainer: "J&T.ゴスデン", odds: 3.5, popular: 1, going: { firm: 96, good: 93, heavy: 88 }, blood: { sire: "ナイトオブサンダー", dam: "—", damsire: "—" }, styles: ["nige"], style: "nige", past: { note: "英チャンピオンSでカランダガンを完封・世界レート最高峰・G1・5勝", recent: [1, 1, 1, 4, 1] }, manualRank: 1, manualScore: 115, manualComment: "枠順確定" },
-      { name: "カランダガン", frame: 5, number: 9, sexAge: "セ5", ranks: [2, 2, 1, 1, 1], starts: 5, classLevel: 2.12, timeIdx: 108, agariIdx: 107, distApt: 10, lastDist: 2400, restWeeks: 8, jockey: "M.バルザローナ", weight: 58, trainer: "F.グラファール", odds: 3.8, popular: 2, going: { firm: 95, good: 92, heavy: 86 }, blood: { sire: "グレンイーグルス", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "前走英CS2着・昨年JCレコード勝ち・連覇挑戦・G1多数", recent: [2, 2, 1, 1, 1] }, manualRank: 2, manualScore: 113, manualComment: "枠順確定" },
+      { name: "オンブズマン", frame: 4, number: 8, sexAge: "牡5", ranks: [1, 1, 1, 1, 1], starts: 5, classLevel: 2.55, timeIdx: 132, agariIdx: 130, distApt: 10, lastDist: 2400, restWeeks: 8, jockey: "W.ビュイック", weight: 58, trainer: "J&T.ゴスデン", odds: 3.5, popular: 1, going: { firm: 96, good: 93, heavy: 88 }, blood: { sire: "ナイトオブサンダー", dam: "—", damsire: "—" }, styles: ["nige"], style: "nige", past: { note: "ジャパンC1着・世界レート1位・ディープやイクイノックス級を上回る現役最強格・有終の美", recent: [1, 1, 1, 4, 1] }, abilityBoost: 12, manualRank: 1, manualScore: 150, manualComment: "枠順確定", specialAbility: { id: "worldThrone", name: "世界の玉座", desc: "世界レート1位級の絶対的中距離王。全能力が現役最高水準" } },
+      { name: "カランダガン", frame: 5, number: 9, sexAge: "セ5", ranks: [2, 2, 1, 1, 1], starts: 5, classLevel: 2.42, timeIdx: 128, agariIdx: 126, distApt: 10, lastDist: 2400, restWeeks: 8, jockey: "M.バルザローナ", weight: 58, trainer: "F.グラファール", odds: 3.8, popular: 2, going: { firm: 95, good: 92, heavy: 86 }, blood: { sire: "グレンイーグルス", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "ジャパンC2着・昨年JCレコード・世界最高峰級の連覇挑戦馬", recent: [2, 2, 1, 1, 1] }, abilityBoost: 8, manualRank: 2, manualScore: 145, manualComment: "枠順確定" },
       { name: "ミニーホーク", frame: 5, number: 10, sexAge: "牡4", ranks: [2, 2, 1, 1, 3], starts: 5, classLevel: 1.82, timeIdx: 98, agariIdx: 96, distApt: 10, lastDist: 2400, restWeeks: 8, jockey: "R.ムーア", weight: 56, trainer: "海外", odds: 18.0, popular: 8, going: { firm: 88, good: 85, heavy: 78 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["nige"], style: "nige", past: { note: "オークス級実績・英POWS2着・牝馬ながら世界級", recent: [2, 2, 1, 1, 3] }, manualRank: 7, manualScore: 100, manualComment: "枠順確定" },
       { name: "ヴェルテンベルク", frame: 6, number: 11, sexAge: "牡5", ranks: [3, 4, 2], starts: 3, classLevel: 1.55, timeIdx: 90, agariIdx: 88, distApt: 9, lastDist: 2400, restWeeks: 4, jockey: "横山典弘", weight: 58, trainer: "—", odds: 40.0, popular: 15, going: { firm: 85, good: 82, heavy: 76 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "近走", recent: [3, 4, 2] }, manualRank: 15, manualScore: 87, manualComment: "枠順確定" },
       { name: "テアオ", frame: 6, number: 12, sexAge: "牡4", ranks: [1, 2, 3, 1, 5], starts: 5, classLevel: 1.72, timeIdx: 95, agariIdx: 93, distApt: 9, lastDist: 2400, restWeeks: 8, jockey: "L.トーレス", weight: 58, trainer: "J.サドラー", odds: 30.0, popular: 12, going: { firm: 87, good: 84, heavy: 77 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["nige"], style: "nige", past: { note: "海外G1級・プレレーティング上位", recent: [1, 2, 3, 1, 5] }, manualRank: 11, manualScore: 95, manualComment: "枠順確定" },
       { name: "アーバンシック", frame: 7, number: 13, sexAge: "牡5", ranks: [2, 1, 3], starts: 3, classLevel: 1.70, timeIdx: 94, agariIdx: 92, distApt: 9, lastDist: 2400, restWeeks: 4, jockey: "A.プーシャン", weight: 58, trainer: "武井亮", odds: 18.0, popular: 7, going: { firm: 89, good: 86, heavy: 79 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "近走", recent: [2, 1, 3] }, manualRank: 9, manualScore: 96, manualComment: "枠順確定" },
       { name: "タガノデュード", frame: 7, number: 14, sexAge: "牡5", ranks: [4, 3, 2], starts: 3, classLevel: 1.50, timeIdx: 88, agariIdx: 86, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "M.デムーロ", weight: 58, trainer: "宮徹", odds: 45.0, popular: 16, going: { firm: 84, good: 81, heavy: 74 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "近走", recent: [4, 3, 2] }, manualRank: 17, manualScore: 84, manualComment: "枠順確定" },
       { name: "エキサイトバイオ", frame: 7, number: 15, sexAge: "牡4", ranks: [5, 3, 1], starts: 3, classLevel: 1.48, timeIdx: 87, agariIdx: 85, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "荻野極", weight: 58, trainer: "今野貞一", odds: 50.0, popular: 17, going: { firm: 83, good: 80, heavy: 73 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["senko"], style: "senko", past: { note: "近走", recent: [5, 3, 1] }, manualRank: 18, manualScore: 83, manualComment: "枠順確定" },
-      { name: "ダノンデサイル", frame: 8, number: 16, sexAge: "牡5", ranks: [1, 3, 3, 3, 3], starts: 5, classLevel: 2.02, timeIdx: 104, agariIdx: 102, distApt: 10, lastDist: 2000, restWeeks: 4, jockey: "戸崎圭太", weight: 58, trainer: "安田翔伍", odds: 4.5, popular: 3, going: { firm: 96, good: 92, heavy: 86 }, blood: { sire: "エピファネイア", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "天皇賞秋1着・昨年JC3着・日本勢筆頭", recent: [1, 3, 3, 3, 3] }, manualRank: 3, manualScore: 108, manualComment: "枠順確定" },
+      { name: "ダノンデサイル", frame: 8, number: 16, sexAge: "牡5", ranks: [3, 1, 3, 3, 3, 3], starts: 5, classLevel: 2.02, timeIdx: 104, agariIdx: 102, distApt: 10, lastDist: 2000, restWeeks: 4, jockey: "戸崎圭太", weight: 58, trainer: "安田翔伍", odds: 4.5, popular: 3, going: { firm: 96, good: 92, heavy: 86 }, blood: { sire: "エピファネイア", dam: "—", damsire: "—" }, styles: ["sashi"], style: "sashi", past: { note: "ジャパンC3着・天皇賞秋1着から好走", recent: [1, 3, 3, 3, 3] }, manualRank: 3, manualScore: 110, manualComment: "枠順確定" },
       { name: "ゴリアット", frame: 8, number: 17, sexAge: "セ6", ranks: [1, 3, 2, 1, 4], starts: 5, classLevel: 1.75, timeIdx: 96, agariIdx: 94, distApt: 10, lastDist: 2400, restWeeks: 8, jockey: "C.スミヨン", weight: 58, trainer: "F.グラファール", odds: 28.0, popular: 11, going: { firm: 88, good: 85, heavy: 78 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["senko"], style: "senko", past: { note: "オイロパ賞G1勝ち・2400m実績豊富", recent: [1, 3, 2, 1, 4] }, manualRank: 10, manualScore: 96, manualComment: "枠順確定" },
       { name: "エシカルダイヤモンド", frame: 8, number: 18, sexAge: "セ6", ranks: [3, 2, 1], starts: 3, classLevel: 1.70, timeIdx: 94, agariIdx: 91, distApt: 10, lastDist: 2400, restWeeks: 8, jockey: "坂井瑠星", weight: 58, trainer: "W.マリンズ", odds: 55.0, popular: 18, going: { firm: 86, good: 83, heavy: 76 }, blood: { sire: "—", dam: "—", damsire: "—" }, styles: ["nige"], style: "nige", past: { note: "BCターフ勝ち・芝2400実績", recent: [3, 2, 1] }, manualRank: 13, manualScore: 93, manualComment: "枠順確定" }
     ]
@@ -5184,11 +5184,11 @@ const SAMPLE_RACES = [
     horses: [
       { name: "ジェニファー", frame: 1, number: 1, sexAge: "牝5", ranks: [5, 7, 1], starts: 3, classLevel: 1.28, timeIdx: 86, agariIdx: 84, distApt: 8, lastDist: 1200, restWeeks: 3, jockey: "松山弘平", weight: 55, trainer: "浜田多実雄", odds: 12.0, popular: 6, going: { firm: 84, soft: 82, heavy: 78 }, styles: ["sashi"], style: "sashi", past: { note: "CBC賞5着", recent: [5, 7, 1] }, manualRank: 6, manualScore: 86, manualComment: "枠順確定" },
       { name: "モズナナスター", frame: 1, number: 2, sexAge: "牝4", ranks: [1, 4, 3], starts: 3, classLevel: 1.32, timeIdx: 88, agariIdx: 86, distApt: 8, lastDist: 1200, restWeeks: 3, jockey: "吉田隼人", weight: 55, trainer: "矢作芳人", odds: 9.5, popular: 4, going: { firm: 86, soft: 84, heavy: 80 }, styles: ["senko","sashi"], style: "senko", past: { note: "ルミエールAD1着", recent: [1, 4, 3] }, manualRank: 4, manualScore: 88, manualComment: "枠順確定" },
-      { name: "ヤブサメ", frame: 2, number: 3, sexAge: "牡5", ranks: [9, 6, 5], starts: 3, classLevel: 1.22, timeIdx: 82, agariIdx: 80, distApt: 7, lastDist: 1200, restWeeks: 4, jockey: "田山旺佑", weight: 57, trainer: "石橋守", odds: 22.0, popular: 11, going: { firm: 80, soft: 78, heavy: 74 }, styles: ["sashi","oikomi"], style: "sashi", past: { note: "セントウルS9着", recent: [9, 6, 5] }, manualRank: 11, manualScore: 80, manualComment: "枠順確定" },
+      { name: "ヤブサメ", frame: 2, number: 3, sexAge: "牡5", ranks: [2, 9, 6, 5], starts: 3, classLevel: 1.22, timeIdx: 82, agariIdx: 80, distApt: 7, lastDist: 1200, restWeeks: 4, jockey: "田山旺佑", weight: 57, trainer: "石橋守", odds: 22.0, popular: 11, going: { firm: 80, soft: 78, heavy: 74 }, styles: ["sashi","oikomi"], style: "sashi", past: { note: "セントウルS9着", recent: [9, 6, 5] }, manualRank: 11, manualScore: 80, manualComment: "枠順確定" },
       { name: "オタルエバー", frame: 2, number: 4, sexAge: "牡7", ranks: [8, 5, 4], starts: 3, classLevel: 1.25, timeIdx: 84, agariIdx: 82, distApt: 8, lastDist: 1200, restWeeks: 3, jockey: "岩田康誠", weight: 57, trainer: "中竹和也", odds: 18.0, popular: 9, going: { firm: 82, soft: 80, heavy: 76 }, styles: ["senko"], style: "senko", past: { note: "オパールS8着", recent: [8, 5, 4] }, manualRank: 9, manualScore: 82, manualComment: "枠順確定" },
-      { name: "レイピア", frame: 3, number: 5, sexAge: "牡4", ranks: [13, 3, 2], starts: 3, classLevel: 1.42, timeIdx: 91, agariIdx: 89, distApt: 8, lastDist: 1200, restWeeks: 5, jockey: "佐々木大輔", weight: 57, trainer: "中竹和也", odds: 6.5, popular: 2, going: { firm: 90, soft: 86, heavy: 80 }, styles: ["senko","nige"], style: "senko", past: { note: "スプリンターズS13着", recent: [13, 3, 2] }, manualRank: 2, manualScore: 92, manualComment: "枠順確定" },
+      { name: "レイピア", frame: 3, number: 5, sexAge: "牡4", ranks: [1, 13, 2, 3, 2], starts: 3, classLevel: 1.55, timeIdx: 94, agariIdx: 92, distApt: 8, lastDist: 1200, restWeeks: 5, jockey: "佐々木大輔", weight: 57, trainer: "中竹和也", odds: 6.5, popular: 2, going: { firm: 90, soft: 86, heavy: 80 }, styles: ["senko","nige"], style: "senko", past: { note: "京阪杯1着・重賞初制覇", recent: [13, 3, 2] }, manualRank: 2, manualScore: 96, manualComment: "枠順確定" },
       { name: "インブロリオ", frame: 3, number: 6, sexAge: "牝4", ranks: [7, 4, 2], starts: 3, classLevel: 1.30, timeIdx: 87, agariIdx: 85, distApt: 8, lastDist: 1200, restWeeks: 4, jockey: "川田将雅", weight: 55, trainer: "吉村圭司", odds: 8.0, popular: 3, going: { firm: 86, soft: 84, heavy: 80 }, styles: ["sashi"], style: "sashi", past: { note: "みちのくS7着", recent: [7, 4, 2] }, manualRank: 3, manualScore: 89, manualComment: "枠順確定" },
-      { name: "リリージョワ", frame: 4, number: 7, sexAge: "牝3", ranks: [1, 1, 1], starts: 3, classLevel: 1.48, timeIdx: 93, agariIdx: 92, distApt: 9, lastDist: 1200, restWeeks: 3, jockey: "浜中俊", weight: 54, trainer: "武幸四郎", odds: 4.8, popular: 1, going: { firm: 92, soft: 88, heavy: 82 }, styles: ["senko","sashi"], style: "senko", past: { note: "オパールS1着・京都3戦3勝", recent: [1, 1, 1] }, manualRank: 1, manualScore: 95, manualComment: "枠順確定" },
+      { name: "リリージョワ", frame: 4, number: 7, sexAge: "牝3", ranks: [3, 1, 1, 1], starts: 3, classLevel: 1.48, timeIdx: 93, agariIdx: 92, distApt: 9, lastDist: 1200, restWeeks: 3, jockey: "浜中俊", weight: 54, trainer: "武幸四郎", odds: 4.8, popular: 1, going: { firm: 92, soft: 88, heavy: 82 }, styles: ["senko","sashi"], style: "senko", past: { note: "オパールS1着・京都3戦3勝", recent: [1, 1, 1] }, manualRank: 1, manualScore: 95, manualComment: "枠順確定" },
       { name: "ゾンニッヒ", frame: 4, number: 8, sexAge: "牡8", ranks: [10, 8, 6], starts: 3, classLevel: 1.18, timeIdx: 80, agariIdx: 78, distApt: 7, lastDist: 1200, restWeeks: 5, jockey: "田口貫太", weight: 57, trainer: "池江泰寿", odds: 35.0, popular: 14, going: { firm: 78, soft: 76, heavy: 72 }, styles: ["oikomi"], style: "oikomi", past: { note: "キーンランドC10着", recent: [10, 8, 6] }, manualRank: 14, manualScore: 76, manualComment: "枠順確定" },
       { name: "メイショウソラフネ", frame: 5, number: 9, sexAge: "牡7", ranks: [7, 5, 4], starts: 3, classLevel: 1.24, timeIdx: 83, agariIdx: 81, distApt: 7, lastDist: 1200, restWeeks: 3, jockey: "幸英明", weight: 57, trainer: "石橋守", odds: 20.0, popular: 10, going: { firm: 81, soft: 79, heavy: 75 }, styles: ["senko"], style: "senko", past: { note: "米子城S7着", recent: [7, 5, 4] }, manualRank: 10, manualScore: 81, manualComment: "枠順確定" },
       { name: "ルシード", frame: 5, number: 10, sexAge: "牡4", ranks: [13, 6, 3], starts: 3, classLevel: 1.20, timeIdx: 81, agariIdx: 79, distApt: 7, lastDist: 1400, restWeeks: 3, jockey: "鮫島克駿", weight: 57, trainer: "田島俊明", odds: 28.0, popular: 13, going: { firm: 80, soft: 78, heavy: 74 }, styles: ["sashi"], style: "sashi", past: { note: "オーロC13着", recent: [13, 6, 3] }, manualRank: 13, manualScore: 78, manualComment: "枠順確定" },
@@ -5216,12 +5216,12 @@ const SAMPLE_RACES = [
     horses: [
       { name: "アーケントレイル", frame: 1, number: 1, sexAge: "牡2", ranks: [1, 4], starts: 2, classLevel: 1.25, timeIdx: 84, agariIdx: 82, distApt: 8, lastDist: 2000, restWeeks: 5, jockey: "岩田望来", weight: 56, trainer: "矢作芳人", odds: 8.5, popular: 4, going: { firm: 84, soft: 82, heavy: 78 }, styles: ["senko"], style: "senko", past: { note: "未勝利1着", recent: [1, 4] }, manualRank: 4, manualScore: 84, manualComment: "枠順確定" },
       { name: "シャローチャンプ", frame: 2, number: 2, sexAge: "牡2", ranks: [1, 3], starts: 2, classLevel: 1.22, timeIdx: 83, agariIdx: 81, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "C.デムーロ", weight: 56, trainer: "安田翔伍", odds: 10.0, popular: 5, going: { firm: 83, soft: 81, heavy: 77 }, styles: ["sashi"], style: "sashi", past: { note: "新馬1着", recent: [1, 3] }, manualRank: 5, manualScore: 83, manualComment: "枠順確定" },
-      { name: "ショウナンバトレニ", frame: 3, number: 3, sexAge: "牡2", ranks: [2, 1], starts: 2, classLevel: 1.28, timeIdx: 86, agariIdx: 84, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "松山弘平", weight: 56, trainer: "高野友和", odds: 7.0, popular: 3, going: { firm: 86, soft: 84, heavy: 80 }, styles: ["senko","sashi"], style: "senko", past: { note: "新馬2着", recent: [2, 1] }, manualRank: 3, manualScore: 86, manualComment: "枠順確定" },
+      { name: "ショウナンバトレニ", frame: 3, number: 3, sexAge: "牡2", ranks: [3, 2, 1], starts: 2, classLevel: 1.28, timeIdx: 86, agariIdx: 84, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "松山弘平", weight: 56, trainer: "高野友和", odds: 7.0, popular: 3, going: { firm: 86, soft: 84, heavy: 80 }, styles: ["senko","sashi"], style: "senko", past: { note: "新馬2着", recent: [2, 1] }, manualRank: 3, manualScore: 86, manualComment: "枠順確定" },
       { name: "フェイマスジャズ", frame: 4, number: 4, sexAge: "牝2", ranks: [1, 5], starts: 2, classLevel: 1.15, timeIdx: 80, agariIdx: 78, distApt: 7, lastDist: 1800, restWeeks: 5, jockey: "杉原誠人", weight: 55, trainer: "大和田成", odds: 25.0, popular: 10, going: { firm: 78, soft: 76, heavy: 72 }, styles: ["sashi"], style: "sashi", past: { note: "新馬1着", recent: [1, 5] }, manualRank: 10, manualScore: 78, manualComment: "枠順確定" },
       { name: "エトワールハマー", frame: 5, number: 5, sexAge: "牡2", ranks: [1, 2, 2], starts: 3, classLevel: 1.35, timeIdx: 88, agariIdx: 86, distApt: 8, lastDist: 2000, restWeeks: 1, jockey: "武豊", weight: 56, trainer: "武幸四郎", odds: 5.5, popular: 2, going: { firm: 88, soft: 85, heavy: 80 }, styles: ["senko"], style: "senko", past: { note: "東スポ杯2歳S1着", recent: [1, 2, 2] }, manualRank: 2, manualScore: 90, manualComment: "枠順確定" },
-      { name: "ゴールデンプロミス", frame: 6, number: 6, sexAge: "牡2", ranks: [1, 2], starts: 2, classLevel: 1.26, timeIdx: 85, agariIdx: 83, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "坂井瑠星", weight: 56, trainer: "矢作芳人", odds: 9.0, popular: 5, going: { firm: 85, soft: 83, heavy: 78 }, styles: ["senko"], style: "senko", past: { note: "新馬1着", recent: [1, 2] }, manualRank: 5, manualScore: 85, manualComment: "枠順確定" },
+      { name: "ゴールデンプロミス", frame: 6, number: 6, sexAge: "牡2", ranks: [1, 2], starts: 2, classLevel: 1.45, timeIdx: 90, agariIdx: 83, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "坂井瑠星", weight: 56, trainer: "矢作芳人", odds: 9.0, popular: 5, going: { firm: 85, soft: 83, heavy: 78 }, styles: ["senko"], style: "senko", past: { note: "京都2歳S1着・重賞初制覇", recent: [1, 2] }, manualRank: 5, manualScore: 92, manualComment: "枠順確定" },
       { name: "ポルトブルー", frame: 6, number: 7, sexAge: "牡2", ranks: [1, 3], starts: 2, classLevel: 1.20, timeIdx: 82, agariIdx: 80, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "西村淳也", weight: 56, trainer: "浜田多実雄", odds: 14.0, popular: 7, going: { firm: 82, soft: 80, heavy: 76 }, styles: ["sashi"], style: "sashi", past: { note: "新馬1着", recent: [1, 3] }, manualRank: 7, manualScore: 81, manualComment: "枠順確定" },
-      { name: "ノヴァヴェローチェ", frame: 7, number: 8, sexAge: "牡2", ranks: [1, 2], starts: 2, classLevel: 1.24, timeIdx: 84, agariIdx: 82, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "北村友一", weight: 56, trainer: "上村洋行", odds: 11.0, popular: 6, going: { firm: 84, soft: 82, heavy: 78 }, styles: ["senko"], style: "senko", past: { note: "新馬1着", recent: [1, 2] }, manualRank: 6, manualScore: 83, manualComment: "枠順確定" },
+      { name: "ノヴァヴェローチェ", frame: 7, number: 8, sexAge: "牡2", ranks: [2, 1, 2], starts: 2, classLevel: 1.24, timeIdx: 84, agariIdx: 82, distApt: 8, lastDist: 2000, restWeeks: 4, jockey: "北村友一", weight: 56, trainer: "上村洋行", odds: 11.0, popular: 6, going: { firm: 84, soft: 82, heavy: 78 }, styles: ["senko"], style: "senko", past: { note: "新馬1着", recent: [1, 2] }, manualRank: 6, manualScore: 83, manualComment: "枠順確定" },
       { name: "ネーロノワール", frame: 7, number: 9, sexAge: "牝2", ranks: [1], starts: 1, classLevel: 1.40, timeIdx: 90, agariIdx: 88, distApt: 8, lastDist: 1800, restWeeks: 4, jockey: "川田将雅", weight: 55, trainer: "斉藤崇史", odds: 3.8, popular: 1, going: { firm: 90, soft: 86, heavy: 80 }, styles: ["senko","nige"], style: "senko", past: { note: "新馬ノーステッキ完勝", recent: [1] }, manualRank: 1, manualScore: 93, manualComment: "枠順確定" },
       { name: "ドラゴンバルド", frame: 8, number: 10, sexAge: "牡2", ranks: [2, 1], starts: 2, classLevel: 1.32, timeIdx: 87, agariIdx: 85, distApt: 8, lastDist: 2000, restWeeks: 3, jockey: "J.モレイラ", weight: 56, trainer: "福永祐一", odds: 6.0, popular: 2, going: { firm: 87, soft: 84, heavy: 80 }, styles: ["sashi"], style: "sashi", past: { note: "紫菊賞2着", recent: [2, 1] }, manualRank: 2, manualScore: 89, manualComment: "枠順確定" },
       { name: "サノノキセキ", frame: 8, number: 11, sexAge: "牡2", ranks: [1, 4, 3], starts: 3, classLevel: 1.18, timeIdx: 80, agariIdx: 78, distApt: 7, lastDist: 1800, restWeeks: 4, jockey: "小林美駒", weight: 56, trainer: "尾形和幸", odds: 30.0, popular: 11, going: { firm: 78, soft: 76, heavy: 72 }, styles: ["sashi"], style: "sashi", past: { note: "1勝クラス", recent: [1, 4, 3] }, manualRank: 11, manualScore: 76, manualComment: "枠順確定" }
@@ -5508,7 +5508,7 @@ function calcAbility(horse, raceCondition) {
   const _isLegend = !!(horse.legend || (horse.specialAbility && horse.specialAbility.id));
   const _clForCap = Number(horse.classLevel) || 1;
   // 世界最高峰（凱旋門賞級G1）は100超えを許可
-  const _idxCap = _isLegend ? 130 : (_clForCap >= 1.45 ? 120 : 100);
+  const _idxCap = _isLegend ? 140 : (_clForCap >= 2.3 ? 135 : (_clForCap >= 2.0 ? 128 : (_clForCap >= 1.45 ? 120 : 100)));
   let timeN = clamp(Number(horse.timeIdx) || 65, 30, _idxCap);
   let agariN = clamp(Number(horse.agariIdx) || 60, 30, _idxCap);
   {
@@ -5522,7 +5522,7 @@ function calcAbility(horse, raceCondition) {
         : cl0 >= 1.15 ? 1.0
         : cl0 >= 1.05 ? 0.95
         : 0.88;
-      const idxMax = _isLegend ? 130 : (cl0 >= 1.45 ? 120 : 100);
+      const idxMax = _isLegend ? 140 : (cl0 >= 2.3 ? 135 : (cl0 >= 2.0 ? 128 : (cl0 >= 1.45 ? 120 : 100)));
       timeN = clamp(timeN * idxMul, 30, idxMax);
       agariN = clamp(agariN * idxMul, 30, idxMax);
     }
@@ -5634,6 +5634,10 @@ function calcAbility(horse, raceCondition) {
     if (sid === "equinox" || sid === "emperor" || sid === "almond" || sid === "eightCrown") {
       specialSpd += 2; specialSta += 2; specialAcc += 2; specialForm += 3;
     }
+    // オンブズマン：世界レート1位級・中距離絶対王者
+    if (sid === "worldThrone" || sid === "ombudsman") {
+      specialSpd += 4; specialSta += 3; specialAcc += 4; specialForm += 5; specialCons += 3;
+    }
     if (sid === "phoenix" || sid === "consistent" || sid === "steady") specialCons += 5;
     if (sid === "mud" || sid === "digital" || sid === "versatile") {
       // 馬場は going 側で別処理しにくいので form 微増
@@ -5645,14 +5649,14 @@ function calcAbility(horse, raceCondition) {
   const abilityBoost = Number(horse.abilityBoost) || 0;
   // 伝説は130、G1級（classLevel>=1.45）は120まで、それ以外は100
   // ジャパンカップ等の出走馬は100頭打ちを解除してよい
-  const _cap2 = _isLegend ? 130 : (_clForCap >= 1.45 ? 120 : 100);
+  const _cap2 = _isLegend ? 140 : (_clForCap >= 2.3 ? 140 : (_clForCap >= 2.0 ? 130 : (_clForCap >= 1.45 ? 120 : 100)));
   const speed2 = clamp(speed + specialSpd, 40, _cap2);
   const stamina2 = clamp(stamina + specialSta, 40, _cap2);
   const accel2 = clamp(accel + specialAcc, 40, _cap2);
   const consistency2 = clamp(consistency + specialCons, 38, _cap2);
   const formScore2 = formScore + specialForm;
   // 総合：伝説145 / G1級120 / 通常100（JC級は100超え可）
-  const _totalCap = _isLegend ? 145 : (_clForCap >= 1.45 ? 120 : 100);
+  const _totalCap = _isLegend ? 155 : (_clForCap >= 2.3 ? 152 : (_clForCap >= 2.0 ? 135 : (_clForCap >= 1.45 ? 120 : 100)));
   const total = (Math.round(clamp(
     speed2 * 0.18 + stamina2 * 0.13 + accel2 * 0.16 + consistency2 * 0.08 +
     formScore2 * 0.16 + goingToday * 0.12 + (50 + condBoost) * 0.07 +
@@ -6984,7 +6988,21 @@ const NEWS_VERSION = "2026-11-26a";
 const NEWS_SEEN_KEY = "keiba_sim_news_seen";
 const NEWS_ITEMS = [
   {
-    ver: "2026-11-26a",
+    ver: "2026-11-29a",
+    date: "2026/11/29",
+    title: "【能力値変動】ジャパンC・京阪杯・京都2歳S 結果反映",
+    flash: true,
+    body: [
+      "★★★ ジャパンカップ：オンブズマンが有終の美（1番人気・世界レート1位級）",
+      "★★ 2着カランダガン・3着ダノンデサイル（外国馬ワンツー）",
+      "★★★ 京阪杯：レイピアが重賞初制覇／2着ヤブサメ・3着リリージョワ",
+      "★★★ 京都2歳ステークス：ゴールデンプロミスが重賞初制覇",
+      "★★ 2着ノヴァヴェローチェ・3着ショウナンバトレニ（ネーロノワールは取消）",
+      "★ 1〜3着馬の能力値を更新。起動時に能力値変動演出を表示"
+    ],
+    showLevelUp: true
+  },
+  {
     date: "2026/11/26",
     title: "【枠順確定】今週末重賞",
     showFrameUpdate: true,
@@ -8272,22 +8290,22 @@ function openNewsModal(opts) {
 
 
 /** 週末入着レベルアップ（初回のみ） */
-const LEVELUP_SEEN_KEY = "keiba_sim_levelup_seen_v20261124a";
+const LEVELUP_SEEN_KEY = "keiba_sim_levelup_seen_v20261129b";
 const LEVELUP_RACES = [
   {
-    raceId: "fukushima_kinen_20261121",
-    label: "福島記念 (11/21)",
-    places: { "マリアイリダータ": 1, "ゼンダンハヤブサ": 2, "カラマティアノス": 3 }
+    raceId: "japan_cup_20261129",
+    label: "ジャパンカップ (11/29)",
+    places: { "オンブズマン": 1, "カランダガン": 2, "ダノンデサイル": 3 }
   },
   {
-    raceId: "mile_cs_20261122",
-    label: "マイルチャンピオンシップ (11/22)",
-    places: { "エルデナリ": 1, "エンブロイダリー": 2, "スターアニス": 3 }
+    raceId: "keihan_hai_20261129",
+    label: "京阪杯 (11/29)",
+    places: { "レイピア": 1, "ヤブサメ": 2, "リリージョワ": 3 }
   },
   {
-    raceId: "tokyo_sports_hai_2yo_20261123",
-    label: "東京スポーツ杯2歳S (11/23)",
-    places: { "オンユアマークス": 1, "ショウナンガレオン": 2, "コラリオン": 3 }
+    raceId: "kyoto_nisai_s_20261128",
+    label: "京都2歳ステークス (11/28)",
+    places: { "ゴールデンプロミス": 1, "ノヴァヴェローチェ": 2, "ショウナンバトレニ": 3 }
   }
 ];
 
@@ -8311,15 +8329,15 @@ function calcAbilityTotalSnapshot(horse, ranksOverride) {
 
 /** 能力変動ポップアップ：表示上の増減上書き（今回結果のプラス分） */
 const LEVELUP_DELTA_OVERRIDE = {
-  "マリアイリダータ": 4.5,
-  "ゼンダンハヤブサ": 3.2,
-  "カラマティアノス": 2.1,
-  "エルデナリ": 5.0,
-  "エンブロイダリー": 2.4,
-  "スターアニス": 2.0,
-  "オンユアマークス": 4.2,
-  "ショウナンガレオン": 2.3,
-  "コラリオン": 1.9
+  "オンブズマン": 8.5,
+  "カランダガン": 4.5,
+  "ダノンデサイル": 3.2,
+  "レイピア": 4.8,
+  "ヤブサメ": 2.6,
+  "リリージョワ": 2.0,
+  "ゴールデンプロミス": 5.0,
+  "ノヴァヴェローチェ": 2.8,
+  "ショウナンバトレニ": 2.2
 };
 
 function buildLevelUpEntries() {
@@ -16670,11 +16688,35 @@ function buildDreamRaceMeta() {
   const weather = (document.getElementById("dreamWeatherSelect") || {}).value || "晴れ";
   const dir = (typeof dreamCourseIsClockwise === "function" && dreamCourseIsClockwise(course)) ? "右回り" : "左回り";
   const g1Name = (g1 && g1.name) || "G1";
-  // レース映像で用意済みの写真コースのみ使用（距離が一致するG1だけ）
+  // レース映像と同じ写真コースを使用（用意済みpathTypeのみ。未対応は汎用楕円）
   const DREAM_PHOTO_PATH = {
+    // 東京
+    feb_s: "tokyo_dirt_1600",           // フェブラリーS 東京ダ1600
+    nhk_mile: "tokyo_1600",             // NHKマイルC 東京芝1600
+    victoria_mile: "tokyo_1600",        // ヴィクトリアマイル 東京芝1600
+    yasuda_kinen: "tokyo_1600",         // 安田記念 東京芝1600
+    tenno_aki: "tokyo_2000",            // 天皇賞（秋） 東京芝2000
+    oaks: "tokyo_2500",                 // オークス 東京芝2400（レース映像と同系写真）
+    derby: "tokyo_2500",                // 日本ダービー 東京芝2400
+    japan_cup: "tokyo_2500",            // ジャパンC 東京芝2400
+    // 中山
     sprinters: "nakayama_1200_outer",   // スプリンターズS 中山芝1200
+    satsuki_sho: "nakayama_2000",       // 皐月賞 中山芝2000
+    hopeful: "nakayama_2000",           // ホープフルS 中山芝2000
+    arima: "nakayama_2200_outer",       // 有馬記念 中山芝2500（2200外回り写真）
+    // 京都
     shuka_sho: "kyoto_inner_2000",      // 秋華賞 京都芝2000内
-    kikka_sho: "kyoto_3000_outer"       // 菊花賞 京都芝3000外
+    kikka_sho: "kyoto_3000_outer",      // 菊花賞 京都芝3000外
+    tenno_haru: "kyoto_3000_outer",     // 天皇賞（春） 京都芝3200（3000外写真）
+    queen_elizabeth: "kyoto_turf_2200", // エリザベス女王杯 京都芝2200
+    mile_cs: "kyoto_turf_1600_outer",   // マイルCS 京都芝1600外
+    // 阪神
+    osaka_hai: "hanshin_2000_inner",    // 大阪杯 阪神芝2000内
+    oka_sho: "hanshin_1800_outer",      // 桜花賞 阪神芝1600（1800外写真）
+    takarazuka: "hanshin_2400_outer",   // 宝塚記念 阪神芝2200（2400外写真）
+    hanshin_jf: "hanshin_1800_outer",   // 阪神JF 阪神芝1600
+    asahi_hai: "hanshin_1800_outer"     // 朝日杯FS 阪神芝1600
+    // 中京（高松宮・チャンピオンズC）は写真未用意のため汎用楕円
   };
   const pathType = (g1 && DREAM_PHOTO_PATH[g1.id]) || null;
   return {
