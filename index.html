@@ -5712,7 +5712,7 @@ function calcAbility(horse, raceCondition) {
     : cond === "重" ? going.heavy
     : cond === "稍重" ? going.soft
     : going.firm;
-  const condBoost = (condition - 3) * 3; // 調子を総合に微反映
+  const condBoost = (condition - 3) * 6; // 調子を総合に反映（旧3→6）
   const gradedPart = (typeof gradedBonus === "number" ? gradedBonus : 0);
 
   // 隠し特殊能力（名馬など）
@@ -5990,7 +5990,8 @@ function computeScore(horse, race, opts) {
   const posB = positionBonus(horse, opts && opts.pace) * 0.6;
   const traitB = traitBonus(horse, race) * 0.6;
   const jockB = jockeyBonus(horse) * 0.6;
-  const formB = (horse.formBoost != null ? Number(horse.formBoost) : 0) * (wRank > 40 ? 1.3 : 0.7);
+  const formB = (horse.formBoost != null ? Number(horse.formBoost) : 0) * (wRank > 40 ? 1.3 : 0.7)
+    + ((ab.condition != null ? Number(ab.condition) : 3) - 3) * 2.0; // 調子のレース直接補正
   const weatherB = weatherBonus(horse, opts.weather) * 0.6;
   const pedB = pedRaw * (0.8 + wBlood / 25);
   const luck = opts.luck != null ? opts.luck : 0;
@@ -6781,7 +6782,7 @@ function rankHorsesForRace(race, pace, luckScale) {
   return race.horses.map((h, i) => {
     const ab = calcAbility(h, race.condition);
     const luck = luckScale <= 0 ? 0 : (Math.random() - 0.5) * 5 * luckScale;
-    const dayForm = (ab.condition - 3) * 0.8 + (luckScale <= 0 ? 0 : (Math.random() - 0.5) * 2 * luckScale);
+    const dayForm = (ab.condition - 3) * 2.4 + (luckScale <= 0 ? 0 : (Math.random() - 0.5) * 2 * luckScale);
     const score = computeScore(h, race, { pace: p, luck, dayForm, weather: race.weather || "晴れ" });
     return { h, i, ab, score, style: predictStyle(h, ab) };
   }).sort((a, b) => b.score - a.score);
@@ -7953,10 +7954,10 @@ async function renderPollBox(raceId, opts) {
   });
 }
 
-const ACTIVE_POLL_RACES = ["japan_cup_20261129"];
+const ACTIVE_POLL_RACES = ["champions_cup_20261206"];
 
-// ジャパンカップアンケート：初期票は全頭0（シードなし）
-(function seedJapanCupPoll() {
+// チャンピオンズCアンケート：初期票は全頭0（シードなし）
+(function seedChampionsCupPoll() {
   // 初期票を入れない。既存キャッシュがあってもリセットはしない（ユーザー投票を尊重）
 })();
 
